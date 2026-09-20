@@ -111,9 +111,17 @@ explicit workflow command may include a commit after its required checks pass;
 the issue first. Merge, push, deploy, publish, and destructive actions remain
 separate approvals unless the current workflow explicitly says otherwise.
 
-Autonomous execution is intentionally omitted from this fork. Keep human
-per-step review as the default and do not suggest an uninstalled autopilot
-workflow.
+Human per-step review remains the default. When the user requests automatic
+execution through `/run-phase` or `/run-project` (or an equivalent request), the
+runner delegates routine spec and step review to the model for that scope.
+Follow its continuation policy instead of routine spec, prototype, and step
+review pauses, including the Build loop in generated specs. Keep the small diffs,
+verification, evidence, and scope boundaries. An explicit runner request also
+authorizes `/complete`'s local work commits and squash merges after checks pass
+within the selected scope. State that behavior at startup and continue through
+local completion. A user's narrower instruction, such as "ask before merging",
+takes precedence. Publication and destructive data actions require their own
+authority; reuse authorization already given within its stated scope.
 
 ## Branching
 

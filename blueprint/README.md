@@ -1,22 +1,72 @@
 # Local Blueprint Skills
 
-This is a standalone, Codex-only fork of [AI Coding Blueprint](https://ai-blueprint.dev/), curated for small, human-reviewed development steps.
+This is a standalone, Codex-only fork of [AI Coding Blueprint](https://ai-blueprint.dev/). It supports both small, human-reviewed development steps and bounded autonomous execution that uses the same incremental workflow.
 
 The source of truth for the fork is `blueprint/.agents/skills/`. The files under `blueprint/context/`, `blueprint/history/`, and the two plan files are starter state templates for projects that adopt the workflow. Generated project state should live in the consuming project, not be shared between projects.
 
-## Included workflow
+## Workflow at a glance
 
-The active set contains 19 skills:
+The manual path keeps the developer involved at each important boundary:
 
-- On-ramp and planning: `start-project`, `adopt`, `onboard`, `project-plan`, `build-plan`, `overview`, `brief`, `status`
-- Build loop: `feature`, `fix`, `implement`, `check`, `tests`, `try`, `audit`, `complete`, `rollback`
-- Support: `doctor`, `prototype`
+```text
+blank repo       -> start-project -> scaffold -> onboard -> build-plan
+scaffolded app   -> onboard -> project-plan -> build-plan
+existing product -> adopt
+                                      |
+                                      v
+                                  overview
+                                      |
+                          prototype, when useful
+                                      |
+                      brief -> feature -> implement
+                                  -> check -> try -> [audit] -> complete
+```
 
-The following upstream skills are intentionally deferred for now:
+Existing applications enter through `adopt`. Unplanned bugs and small changes
+enter through `fix`. `rollback` safely reverses completed work without erasing
+Blueprint history.
 
-- `autopilot` — does not fit the default human-per-step review loop
+For approved work that should continue with sensible defaults:
+
+```text
+run-project -> run-phase -> feature -> incremental implementation
+                          -> verification -> completion -> local merge
+```
+
+`run-phase` finishes one selected roadmap phase: a parent target includes its
+remaining sub-features, while an explicitly selected child includes only that
+child. `run-project` sequences phases across an approved milestone or roadmap.
+Both stop for material product decisions, unsafe assumptions, or required access
+they do not have. Missing publication authority is not a blocker: they continue
+locally and leave pushing or deployment for a separately authorized handoff.
+
+## Included skills
+
+The active set contains 21 skills:
+
+- Project entry: `start-project`, `onboard`, `adopt`
+- Planning and context: `project-plan`, `build-plan`, `overview`, `status`
+- Pre-build decisions: `prototype`, `brief`, `feature`, `fix`
+- Build, evidence, and quality: `implement`, `check`, `try`, `audit`, `tests`
+- Completion and recovery: `complete`, `rollback`, `doctor`
+- Autonomous execution: `run-phase`, `run-project`
+
+Some skills intentionally inspect the same work from different perspectives.
+`brief` is a read-only technical preview, while `feature` creates the binding
+specification. `check` operates the application and records evidence, while
+`try` tells a human exactly how to experience the change. `audit` examines code
+quality rather than product behavior.
+
+See the [skill handbook in `USAGE.md`](USAGE.md#skill-handbook) for the scope,
+best timing, boundaries, and handoff of every skill.
+
+The following upstream skills are not included:
+
+- `autopilot` — replaced by the local `run-phase` and `run-project` skills,
+  which preserve Blueprint's incremental specifications, verification, history,
+  and local integration boundaries
 - `ci` — project-specific setup, not needed for the initial fork
-- `release` — deployment/provider work, outside the initial workflow
+- `release` — deployment and provider work remain outside the local build loop
 
 The Claude adapter, npm installer, updater, and upstream remote are also intentionally omitted. To use this fork in another project, copy or link the selected skills into that project's `.agents/skills/` directory and keep the fork's state files under that project's `blueprint/` directory.
 

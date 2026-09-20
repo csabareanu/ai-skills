@@ -13,6 +13,87 @@ skill folders. Invoke a skill explicitly with `$skill-name`, or let Codex select
 one when the request matches its description. See the
 [official OpenAI skill documentation](https://learn.chatgpt.com/docs/build-skills).
 
+## Skill handbook
+
+Blueprint's skills are small workflow roles, not synonyms for general coding.
+Several deliberately read the same plans or specification, but they differ in
+what they produce and what they are allowed to change. Choose the skill by the
+decision you are making, not merely by the files it reads.
+
+### Project entry
+
+| Skill | Use it when | Scope, boundary, and handoff |
+| --- | --- | --- |
+| `$start-project` | The repository is blank or nearly blank and the product and stack still need to be chosen. | Discovers the project intent, users, critical journey, MVP, non-goals, and technology constraints. It recommends a stack, writes the approved project plan, and requires separate approval for the exact scaffold command. It hands the scaffolded project to `$onboard`; use `$onboard` directly when the application already exists. |
+| `$onboard` | The application is freshly scaffolded or still early enough that there is little meaningful shipped behavior. | Detects the real stack and commands, reconciles them with any approved plan, configures Blueprint adapters and conventions, and records verification commands. It does not reconstruct an established product; use `$adopt` for that. It hands off to `$project-plan` when product discovery is missing or `$build-plan` when `$start-project` already created the plan. |
+| `$adopt` | Blueprint is being added to an existing application with meaningful code or shipped behavior. | Surveys the repository, interviews for product intent, creates plans that distinguish completed from remaining work, and aligns commands and standards with reality. It replaces the new-project planning sequence and hands the reconciled plans to `$overview`. |
+
+### Planning and shared context
+
+| Skill | Use it when | Scope, boundary, and handoff |
+| --- | --- | --- |
+| `$project-plan` | A fresh or scaffolded project needs its first product-level plan. | Runs an adaptive product and technology-fit interview, separates confirmed decisions from recommendations and open questions, and writes only after approval. It defines what and why, not implementation order, and hands off to `$build-plan`. Use `$start-project` if scaffolding has not happened and `$adopt` for brownfield work. |
+| `$build-plan` | An approved project plan needs to become an implementation roadmap. | Converts MVP scope into an ordered, numbered checklist of feature outcomes and asks for approval before writing it. It defines sequencing without expanding the product direction or writing feature-level implementation steps. It hands off to `$overview`. |
+| `$overview` | The plans are ready or have materially changed and Codex needs an up-to-date operational model of the project. | Validates the two user-owned plans, normalizes them when necessary, and generates `project-overview.md` as the AI-facing source of truth for architecture, data, routes, flows, and conventions. Before the first UI implementation, it should surface the `$prototype` decision rather than letting visual design happen accidentally. |
+| `$status` | You need to resume after a break, understand progress, or know the exact next action. | Read-only. Reports roadmap progress, current spec steps, findings, overview freshness, Git state, and workflow drift. It diagnoses project position, not installation health; use `$doctor` when the Blueprint setup itself may be wrong. |
+
+### Before implementation
+
+| Skill | Use it when | Scope, boundary, and handoff |
+| --- | --- | --- |
+| `$prototype` | A UI-facing project or feature needs its visual direction explored before production components are built. | Proposes the screens and visual questions first, then creates throwaway static HTML/CSS mockups with shared theme tokens after approval. Run it after `$overview` and before the first UI `$feature`. The mockups guide production work but are not production code. |
+| `$brief` | You want to understand a planned feature before committing to its specification. | Read-only. Explains the feature's purpose, dependencies, likely files and areas, expected modifications, technical approach, size, possible split, risks, and blockers from the build plan and overview. These are non-binding predictions: `$feature` makes the final implementation decisions and writes the spec. |
+| `$feature` | A roadmap item is ready to become buildable work. | Selects the requested or next unchecked feature, sizes and splits it when necessary, writes small observable steps to `current-feature.md`, and red-teams the draft before review. It may propose a new roadmap item but never silently expands scope. It plans the work; `$implement` performs it, while `$run-phase` can carry the whole feature automatically. |
+| `$fix` | A bug or small requested change is not represented in the build plan. | Writes a short `Type: Fix` specification so unplanned work receives the same incremental implementation, evidence, history, and completion discipline as a planned feature. Product capabilities large enough for the roadmap belong in `$feature`. |
+
+### Build, evidence, and quality
+
+| Skill | Use it when | Scope, boundary, and handoff |
+| --- | --- | --- |
+| `$implement` | An approved feature, fix, or rollback spec should be built with human review between small steps. | Creates the matching branch, implements one reviewable step at a time, explains the diff, runs focused checks, and offers optional branch checkpoint commits. It does not archive, merge, or push; those are completion decisions. Use `$run-phase` instead when the whole feature should continue automatically. |
+| `$check` | The running behavior must be proven against the spec's observable done-whens. | Operates the real browser, CLI, server, API, or library and records pass, fail, or unverifiable evidence. It may run existing tests as supporting evidence but does not infer behavior from source code. It never edits; failures return to `$implement`. |
+| `$try` | You want a practical human walkthrough of the active or most recently completed change. | Read-only and non-operating. Converts the spec and project commands into exact start, open, do, expect, and watch-for instructions. Unlike `$check`, it equips the developer to perform the review rather than performing it for them, and it can reconstruct a guide from archived work. |
+| `$audit` | Code quality, maintainability, security, performance, test gaps, dead code, duplication, or standards drift need review. | Reviews the active change, selected paths, changed files, or the project and records durable findings in `findings.md`. It evaluates implementation quality rather than runtime acceptance. Serious unresolved findings block completion; repairs return through the appropriate spec and implementation loop. |
+| `$tests` | The project has no suitable unit-test setup or its test commands and conventions need normalization. | Reuses the existing runner when possible or, with the required approval, installs the stack-native runner, adds a small example test, records commands, and verifies the setup. It establishes testing infrastructure; it does not replace feature-specific tests or `$check` acceptance evidence. |
+
+### Completion, reversal, and health
+
+| Skill | Use it when | Scope, boundary, and handoff |
+| --- | --- | --- |
+| `$complete` | The current feature, fix, or rollback is implemented and reviewed. | Runs the final safety pass, archives the spec, updates roadmap state when applicable, clears `current-feature.md`, and creates the work-level commit. A manual completion asks explicitly before the squash merge and asks separately before pushing `main`; publication is never implied by implementation approval. |
+| `$rollback` | A previously completed feature must be removed without erasing its history. | Finds the archived specification and exact squashed commit, analyzes later dependencies, and writes a guarded rollback spec for review. It does not reverse code itself. `$implement` applies the protected reverse patch, and `$complete` archives the rollback and updates roadmap state. |
+| `$doctor` | Blueprint discovery, adapters, commands, state files, plan shape, ignore rules, or workflow health may be broken or stale. | Read-only. Audits the installation and reports ordered repairs without changing the project. It answers whether Blueprint is healthy; `$status` answers where product work currently stands. |
+
+### Autonomous execution
+
+| Skill | Use it when | Scope, boundary, and handoff |
+| --- | --- | --- |
+| `$run-phase` | One planned roadmap phase should be built with sensible defaults. Selecting a parent includes its remaining children; selecting an explicit child such as `4b` limits the run to that child. | Orchestrates `$feature`, incremental implementation, evidence, audit, completion, local commits, and local merges. It resumes partial work and defaults routine questions to the model's recommendation, but stops for material product ambiguity, unsafe assumptions, or required access it does not have. Lack of optional push or deployment authority does not stop local completion. Successfully merged feature branches are retained unless branch deletion was also authorized. |
+| `$run-project` | An approved milestone or roadmap should be built incrementally from its current state to its defined endpoint. | Repeatedly selects and runs phases, verifies local integration between them, and resumes interrupted work. It respects the requested boundary and excludes deferred or Post-MVP scope unless explicitly included. Large work remains a sequence of small verified changes; publication and deployment stay separate. |
+
+### Choosing between related skills
+
+| Decision | Choose |
+| --- | --- |
+| Blank repository, scaffolded starter, or established application? | `$start-project`, `$onboard`, or `$adopt`, respectively. |
+| Define the product, order the work, or generate AI-facing context? | `$project-plan`, `$build-plan`, or `$overview`. |
+| Preview a feature or commit it to a specification? | `$brief` to understand it; `$feature` to write the binding spec. |
+| Build one reviewed step, a complete feature, or a bounded roadmap? | `$implement`, `$run-phase`, or `$run-project`. |
+| Have the agent prove behavior or prepare a human review path? | `$check` for observed evidence; `$try` for instructions. |
+| Verify behavior, review code quality, or configure test infrastructure? | `$check`, `$audit`, or `$tests`. |
+| Understand current work or diagnose the Blueprint installation? | `$status` or `$doctor`. |
+
+The default manual feature loop is:
+
+```text
+$brief -> $feature -> $implement -> $check -> $try -> [$audit] -> $complete
+```
+
+`$try` may also be used after completion, and `$audit` may be scoped or run when
+risk justifies it rather than mechanically after every tiny change. Autonomous
+execution preserves the same underlying loop through `$run-phase` and
+`$run-project`.
+
 ## What to link, copy, or create
 
 | Path | Action in a consuming project | Why |
@@ -59,7 +140,7 @@ for skill_dir in "$BLUEPRINT_FORK"/.agents/skills/*; do
 done
 ```
 
-This links the 19 curated skills individually. Do not link only each
+This links the 21 curated skills individually. Do not link only each
 `SKILL.md`: some skills also require their `reference/` or `agents/`
 directories.
 
@@ -195,12 +276,22 @@ copy the Blueprint state yet. Then run:
    repository visibility.
 4. `$build-plan` - turn the approved MVP into an ordered, reviewed roadmap.
 5. `$overview` - generate the AI-facing project overview from both plans.
-6. Optionally `$prototype` - explore the interface before feature work.
-7. `$brief`, then `$feature` - clarify and specify the next roadmap item.
-8. `$implement` - build the approved spec in small reviewable steps.
-9. `$check` - verify behavior against the spec.
-10. `$complete` - archive the work and create its work-level commit; merge and
-   push remain separate approval decisions.
+6. Decide whether `$prototype` is needed before implementation. For a UI-facing
+   project whose visual direction is not already settled, run it now, before the
+   first `$feature` and its first production build step.
+7. Choose the execution mode:
+   - Manual: `$brief`, `$feature`, `$implement`, `$check`, `$try`, optional
+     `$audit`, then `$complete`.
+   - One complete feature: `$run-phase`.
+   - The approved milestone or roadmap: `$run-project`.
+
+Manual `$complete` archives the work and creates its work-level commit, then
+asks explicitly before merging and separately before pushing. The autonomous
+runners may perform their documented local commits and merges, but pushing,
+deployment, publication, and other external actions remain separate decisions.
+Without explicit cleanup authority, runners retain successfully merged feature
+branches and report them at handoff; this safe cleanup policy does not block the
+next phase.
 
 Use `$status` at any time to inspect progress.
 
@@ -217,7 +308,8 @@ Install the same skill links and fresh state templates, then run:
    behavior, and adapt commands and coding standards.
 2. Review the generated `project-plan.md` and `build-plan.md`.
 3. `$overview` — generate the project overview.
-4. Continue with `$feature`, `$implement`, `$check`, and `$complete`.
+4. Continue with the manual loop beginning at `$brief` or choose `$run-phase`
+   or `$run-project` for bounded autonomous execution.
 
 Do not run `$project-plan` or `$build-plan` first for a brownfield application
 with meaningful shipped behavior. Those two skills initialize new-project
