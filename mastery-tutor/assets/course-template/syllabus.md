@@ -13,6 +13,9 @@ Explain the organizing principle, important inclusions, and deliberate exclusion
 - Development from foundations to integration:
 - Culminating performance:
 - Completion boundary:
+- Academic destination, practical/creative outcome, or bounded prerequisite goal and concrete exit expectations:
+- Entry baseline, required foundations, and evidence recognized from prior learning:
+- Delivery mode and per-course reading format:
 
 ## Module Map
 
@@ -39,21 +42,25 @@ Explain the organizing principle, important inclusions, and deliberate exclusion
 
 ## Source And Example Spine
 
-| Module | Source, work, case, system, dataset, or demonstration | Role | Instructional purpose | Currency or source note |
-| --- | --- | --- | --- | --- |
-| M1 | [Item] | required | [What it prepares or supports] | [Authority, edition, version, or date if relevant] |
+| Module | Source, work, case, system, dataset, or demonstration | Role | Reading boundary | Instructional purpose | Currency or source note |
+| --- | --- | --- | --- | --- | --- |
+| M1 | [Verified item] | required | [Chapter, sections, pages, or equivalent] | [What it prepares or supports] | [Authority, edition, version, or date if relevant] |
 
 Use `required`, `recommended`, or `reference` for role.
 
 ## Assessment Architecture
 
-| Checkpoint | Roadmap IDs | Evidence | Conditions | Review, revision, or reassessment |
-| --- | --- | --- | --- | --- |
+| Checkpoint | Roadmap IDs and exit expectations | Evidence | Conditions | Disclosed criteria/rubric | Review, revision, or reassessment |
+| --- | --- | --- | --- | --- | --- |
+
+Disclose criteria before the attempt; keep model answers, solution-specific
+keys, and decisive hints in private tutor material until release is appropriate.
 
 ## Pacing And Adaptation
 
 - Guided-session budget:
 - Independent-work budget:
+- Reading-time budget and boundaries for upcoming chapters:
 - Retrieval and review cadence:
 - Integration and pacing buffer:
 - Acceleration or test-out checkpoints:
@@ -75,6 +82,7 @@ Use `required`, `recommended`, or `reference` for role.
 ## Coverage And Feasibility Audit
 
 - Goal alignment:
+- Destination-aligned terminal and integrated performance:
 - Dependency ordering:
 - Theory-practice balance:
 - Workload and cadence:

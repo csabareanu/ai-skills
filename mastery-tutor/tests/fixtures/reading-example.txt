@@ -1,0 +1,3 @@
+const message = "<reading> & practice";
+console.log(message);
+// A deliberately long source line checks that the code panel scrolls locally without causing horizontal overflow in the chapter or the page.

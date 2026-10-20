@@ -113,6 +113,44 @@ $mastery-tutor Teach me one focused lesson on color temperature.
 Ask to track the lesson only when you want its evidence and next step preserved
 for future sessions.
 
+## Academic destination and reading format
+
+For substantial academic courses, agree `undergraduate`, `masters`, or
+`doctoral` exit expectations within a stated scope. Your entry knowledge shapes
+the route, including required foundations. The tutor respects durable defaults
+in `learner/profile.md`; a focused prerequisite course can retain its bounded
+goal. These benchmarks do not confer a credential or imply a whole degree.
+
+Practical and creative courses can instead use an outcome-based goal with
+concrete criteria and independent evidence. If course design or lesson
+development suggests this would serve you better than the agreed academic
+destination, the tutor explains the tradeoff and asks one focused question
+before changing the agreement. It keeps your agreed goal while awaiting an
+answer and does not treat difficulty alone as a reason to lower it.
+
+Each course may use guided conversation or chapter reading with tutoring. In
+reading mode, the tutor provides substantial chapters and precise boundaries,
+pauses for reading and questions, then conducts discussion, practice, critique,
+and assessment in Codex. It need not repeat the whole chapter in chat.
+
+Markdown remains the chapter source; optional HTML is generated from selected
+reader content. New web reading editions start from the approved book layout,
+with subject-appropriate components: arguments and objections, images and
+comparisons, timelines and sources, or code, notation, and experiments.
+The [web reading reference](references/web-reading.md) covers privacy and
+exercise handoffs; the [template guide](references/reading-template.md) explains
+renderer integration and components. No book framework is selected or installed.
+
+Skill updates through the existing directory symlink do not migrate courses or
+change goals, statuses, completion records, identifiers, or current positions.
+HTML may be adopted gradually without a depth change. Audits remain read-only;
+material destination changes require specific authorization. After completion,
+prefer a separately tracked, linked continuation with its own slug.
+
+You can explicitly authorize revisions to an existing tracked course without
+starting a lesson. The tutor applies only those edits and preserves progress,
+evidence, current position, and lifecycle status.
+
 ## Understand the learning studio
 
 For a sustained course, the target repository—not this skill—owns a structure

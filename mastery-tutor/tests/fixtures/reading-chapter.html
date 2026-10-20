@@ -1,0 +1,36 @@
+<header class="chapter-opening">
+  <p class="annotation">Layout verification fixture</p>
+  <h1>A chapter for reading and practice</h1>
+  <p>This selected reader fragment exercises navigation, substantial prose, copyable code, and an exercise handoff. It contains no learner records or answer keys.</p>
+</header>
+<section class="chapter-section" aria-labelledby="reading-model">
+  <h2 id="reading-model">Understand the model</h2>
+  <p>A chapter keeps the explanation available while the learner studies independently. Navigation helps the reader move between coherent sections; it should remain separate from the text being read. The course outline provides context, while the section outline provides a path through this particular chapter.</p>
+  <p>A reading assignment specifies what to read and what question to bring back to tutoring. Reaching the end of the page does not establish understanding. Discussion, application, and independent performance provide different kinds of evidence, and each retains its own meaning.</p>
+  <p>Supporting examples make a model concrete. A reader can trace an example, compare its consequences with an initial prediction, and identify the assumptions that matter. This is preparation for an attempt, rather than proof that the reader can already produce the result independently.</p>
+  <p>When the same material appears on a smaller screen, the reading order should remain clear. The navigation belongs above the chapter when there is insufficient room for two columns. Opening that navigation should never leave it covering the destination after a jump.</p>
+</section>
+<section class="chapter-section" aria-labelledby="worked-material">
+  <h2 id="worked-material">Trace a worked example</h2>
+  <p>The source below contains characters that require escaping in HTML. Highlighting may add spans, but copying the code must preserve the original text. A long line should scroll inside its panel instead of widening the entire page.</p>
+  <figure class="code-example">
+    <figcaption class="code-header"><span>example.js</span><span class="code-language">JavaScript</span></figcaption>
+    <pre tabindex="0" aria-label="Worked source"><code><span class="tok-k">const</span> message = <span class="tok-s">"&lt;reading&gt; &amp; practice"</span>;
+console.log(message);
+// A deliberately long source line checks that the code panel scrolls locally without causing horizontal overflow in the chapter or the page.</code></pre>
+  </figure>
+  <p>Trace the two executable lines in order. The string contains literal angle brackets and an ampersand; HTML uses entities to preserve them in a text node. The browser displays the source characters rather than interpreting the string as page structure.</p>
+  <p>This distinction matters when a generated reading edition presents code. Presentation can improve navigation and emphasis, but it must not silently change the material. Corrections belong in the canonical chapter source and should then be regenerated.</p>
+  <p>After studying the example, return to the underlying principle: preserve the meaning of the source while changing its presentation. The same principle applies to quotations, notation, image proportions, and attributed source excerpts in other subjects.</p>
+</section>
+<section class="chapter-section" aria-labelledby="independent-practice">
+  <h2 id="independent-practice">Return for independent practice</h2>
+  <section class="exercise-card" aria-labelledby="practice-ex01">
+    <h3 id="practice-ex01">Exercise practice-ex01</h3>
+    <p><strong>Deliverable:</strong> Explain how source content and presentation differ, using an example you choose.</p>
+    <p><strong>Conditions:</strong> Consult the chapter; ask for a hint if needed.</p>
+    <p><strong>Success criteria:</strong> Preserve the example's meaning and identify a presentation change that would distort it.</p>
+    <p>Return to Codex with exercise <code>practice-ex01</code> and your explanation for discussion.</p>
+  </section>
+  <p>The tutor reviews the actual explanation and records the assistance used when the course is tracked. A partial attempt can guide feedback without being mislabeled as independent mastery. Subsequent retrieval can establish whether the understanding lasts.</p>
+</section>

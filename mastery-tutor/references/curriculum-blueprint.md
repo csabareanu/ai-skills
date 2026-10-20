@@ -29,9 +29,15 @@ Use three levels of resolution:
 
 1. `roadmap.md`: capabilities, dependencies, mastery criteria, and evidence status
 2. `syllabus.md`: modules, lesson cards, anchors, practice, independent evidence, pacing, and integration milestones
-3. `lessons/`: full theory, demonstrations, prompts, materials, solutions, rubrics, and interactive artifacts authored just in time
+3. `lessons/`: full Markdown chapters, demonstrations, approved prompts, disclosed rubrics, and generated reading or interactive artifacts authored just in time; keep unreleased answers in private tutor material
 
 Do not use the blueprint as proof that content was taught or mastered.
+
+Read [academic depth](academic-depth.md) when an academic destination applies;
+otherwise define the practical or creative goal and its completion evidence.
+Map the chosen exit expectations into terminal and integrated performance, with entry
+foundations and realistic pacing. Do not lower a beginner's destination or
+expand a bounded prerequisite course into unrelated research obligations.
 
 ## Candidate Coverage Discovery
 
@@ -90,6 +96,8 @@ For every lesson card, define:
 - concrete anchors appropriate to the subject, such as systems, cases, source texts, artworks, datasets, scenarios, demonstrations, or materials
 - guided practice, lab, problem solving, discussion, rehearsal, critique, or other supported performance
 - independent evidence, such as homework, retrieval, transfer, creation, analysis, or demonstration
+- reading boundary and delivery mode when relevant; detailed chapters remain
+  just in time even when the complete syllabus is already visible
 - dependencies
 - approximate session count
 
@@ -128,6 +136,11 @@ Prefer primary, authoritative, canonical, or well-supported sources when the sub
 
 Avoid decorative reading lists. Every required source should prepare a discussion, explanation, practice, assessment, or integration milestone. For current material, record enough source context to revisit freshness later.
 
+Assign precise sections/pages or another explicit reading boundary and verify
+citation details. Record editions, versions, or dates where relevant, connect
+important source-dependent claims to references, and distinguish interpretation
+from evidence. Refresh unstable technical material when preparing the lesson.
+
 ## Assessment And Pacing
 
 Create an assessment architecture that maps the syllabus back to the roadmap:
@@ -138,10 +151,15 @@ Create an assessment architecture that maps the syllabus back to the roadmap:
 - schedule retrieval after delay when retention matters
 - include revision, reassessment, or a new transfer case after important feedback
 - state meaningful conditions such as allowed references, collaboration, tools, time, or support
+- disclose criteria and rubrics before attempts, while withholding answers,
+  solution-specific keys, and decisive hints until appropriate release
+- align terminal evidence with the agreed destination using subject-appropriate
+  methods; advanced engineering can use experiments, implementations, tests,
+  debugging, and a defended capstone without a paper in every lesson
 
 Do not require a separate graded artifact for every lesson. Assess coherent capability clusters when that produces stronger and more authentic evidence.
 
-Make pacing honest. Estimate both guided session time and independent workload. Reserve capacity for retrieval, discussion, debugging, critique, remediation, reassessment, and project integration. Do not schedule every available session with new content.
+Make pacing honest. Estimate reading time, guided session time, and independent workload separately. Reserve capacity for retrieval, discussion, debugging, critique, remediation, reassessment, and project integration. Do not schedule every available session with new content.
 
 Name adaptation checkpoints where evidence may justify remediation, acceleration, test-out decisions, optional depth, or a revised practice form. Preserve the target outcome unless the learner approves a material change.
 

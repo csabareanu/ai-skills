@@ -10,6 +10,7 @@
 6. Practice and feedback
 7. Mastery decisions
 8. Assessment integrity
+9. Scholarly sources
 
 ## Lesson Design
 
@@ -19,6 +20,12 @@ Define one coherent outcome for the lesson. Keep three activity types distinct:
 - **Opening retrieval:** briefly checks previously taught material; it may open a lesson but does not become the lesson by itself.
 - **Formal lesson:** teaches toward the next approved syllabus card and includes explanation, practice, feedback, and evidence appropriate to its outcome.
 
+If lesson development reveals that a practical or creative goal would better
+serve the learner than the agreed academic destination, use the
+[goal-fit checkpoint](course-design-and-state.md#goal-fit-checkpoint): explain
+why, ask one focused question with a recommendation, and wait before changing
+the course agreement. Practical exercises alone do not change its destination.
+
 At the start of a formal lesson, name the lesson, roadmap focus, objective, and
 role in the course arc. If retrieval is due, normally ask one focused prompt or
 one small, tightly related set. Label it explicitly and keep it subordinate to
@@ -26,11 +33,21 @@ the lesson. Do not assess new terminology or concepts before teaching them
 unless running a clearly labeled diagnostic, and do not record unfamiliar
 not-yet-taught material as a misconception.
 
-Present the lesson in the conversation. A Markdown or HTML artifact preserves
-the material and learner evidence, but it does not replace visible instruction.
-Before independently assessing new material, provide substantial theory, a
-mental model, and at least one worked example or demonstration. Predictions may
-interrupt the explanation, but do not turn the opening into prolonged grilling.
+Choose the agreed delivery mode separately from academic depth:
+
+- **Guided conversation:** present developed theory, mental models, and worked
+  examples in Codex; preserve a durable Markdown reference chapter.
+- **Chapter reading with tutoring:** provide the full developed chapter and
+  precise reading boundary, pause for reading and questions, then continue in
+  Codex with discussion, clarification, practice, feedback, and assessment.
+  Repeating the entire chapter in chat is unnecessary. Read
+  [web reading](web-reading.md) when preparing this mode or generating HTML.
+
+Before independent practice, verify that the selected instructional material
+develops each new concept and establish what the learner read or discussed.
+Predictions may interrupt explanation, but do not turn the opening into
+prolonged grilling. Creating, assigning, or opening a chapter does not establish
+delivery, understanding, or mastery.
 
 Use this loop adaptively. A formal lesson should normally retain meaningful
 theory, example, learner practice, feedback, and evidence phases even when
@@ -79,15 +96,18 @@ into short notes unless the learner explicitly requests a concise treatment.
 Teach in a few substantial conceptual movements and pause at transitions where
 questions or learner reasoning can materially shape what follows.
 
-Visible teaching carries the explanatory burden. A richer lesson artifact may
-preserve and polish what was taught, but artifact-only theory does not count as
-delivered instruction. Do not summarize a detailed chapter in the conversation
-and then claim that the chapter's undeveloped material was taught.
+The selected instructional medium carries the explanatory burden. Track
+authored, assigned, read/reported as read, discussed, and independently
+demonstrated separately in existing session/progress records. These are
+delivery observations, not new mastery statuses. A reading report supports
+discussion planning, not a claim of understanding; independent evidence still
+determines advancement. Do not claim unassigned or unread chapter additions
+were part of earlier instruction.
 
 ### Pre-Delivery Theory Gate
 
-Before beginning independent practice on new material, verify that the visible
-teaching and the in-progress durable lesson establish, for every major concept:
+Before beginning independent practice on new material, verify that the
+conversation teaching or assigned chapter develops, for every major concept:
 
 - the central idea, question, abstraction, or problem
 - a governing model, mechanism, causal explanation, or interpretive framework
@@ -104,9 +124,10 @@ not as their substitute.
 Apply the gate using subject-appropriate forms. Do not impose a word count or
 force decorative history, irrelevant comparisons, or every possible lens into
 the lesson. Mark a component not applicable only when it would not clarify the
-approved lesson outcome, and preserve a brief reason in the lesson artifact.
-Do not declare theory delivered or move to independent practice while a
-relevant component remains absent.
+approved lesson outcome, and preserve a brief reason in tutor preparation.
+Keep this gate available outside the reader-facing chapter. Do not declare
+theory delivered or move to independent practice while a relevant component
+remains absent or while the learner has not reached the assigned material.
 
 Follow the approved syllabus order. If tooling, accessibility, missing source
 material, or another constraint blocks the next card, explain the available
@@ -187,9 +208,15 @@ edits.
 
 ## Durable Lesson Reference
 
-Create or update one lesson artifact under `lessons/` for every formal lesson.
+In a tracked course, create or update one authoritative Markdown lesson artifact
+under `lessons/` for every formal lesson; untracked lessons need no state files.
 Use the bundled lesson template as a starting point. Make the artifact usable as
 a standalone study chapter after the conversation is no longer available.
+Generate reading HTML from the selected Markdown content and propagate
+corrections through regeneration. Keep the authoring gate and exposition map
+in tutor-only preparation, outside the reader block, and omit internal links
+and learner evidence from generated reading material. A chapter may be authored
+before reading; its existence does not prove delivery.
 
 A durable lesson should normally preserve:
 
@@ -198,7 +225,7 @@ A durable lesson should normally preserve:
   vocabulary, theory, mechanisms, and mental models in coherent prose
 - meaningful connections, comparisons, alternatives, and tradeoffs
 - subject-appropriate disciplinary lenses and important interpretations
-- worked examples, demonstrations, cases, or source material actually used
+- worked examples, demonstrations, cases, or source material selected for instruction
 - assumptions, limits, failure modes, common confusions, and corrected models
 - a concise summary of what to remember
 - retrieval or self-check prompts and links to relevant sources or artifacts
@@ -234,6 +261,10 @@ later. Never rewrite history by presenting later material as originally taught.
 Mix evidence types when the goal spans knowledge, judgment, and performance.
 
 ## Programming Authorship
+
+Preserve learner authorship across code, essays, papers, proofs, projects, and
+other work. Keep deliverables in appropriate files with review in Codex;
+tutor-authored target prose or code is instruction, not learner achievement.
 
 For programming lessons, identify which code embodies the target concept and
 which work is incidental scaffolding. Default the target implementation to
@@ -306,7 +337,8 @@ When evidence is insufficient, choose one response:
 
 ## Assessment Integrity
 
-- Keep answers and rubrics hidden until the learner submits or explicitly asks to stop the assessment.
+- Disclose grading criteria and rubrics before the attempt. Withhold model answers, solution-specific marking keys, and decisive hints until an attempt or an explicit request to end the assessment.
+- Keep unreleased answers out of learner-facing HTML entirely, including collapsed `details`, hidden DOM, comments, scripts, search indexes, and linked assets. Provide feedback in Codex or generate a release only when appropriate.
 - Do not count work substantially completed by the tutor as independent evidence.
 - State when tool use, references, collaboration, or time limits are allowed.
 - Grade against disclosed criteria and quote or link the learner's evidence.
@@ -314,4 +346,18 @@ When evidence is insufficient, choose one response:
 - Prefer an oral follow-up or novel variation when authorship or shallow pattern matching is uncertain.
 - Record uncertainty honestly rather than forcing a pass/fail judgment.
 
-End a meaningful session by stating what evidence changed, which misconceptions remain, what review is due, and the next smallest useful task. Then update the course state.
+## Scholarly Sources
+
+- Assign exact chapters, sections, pages, or other reading boundaries and state
+  the instructional purpose of each required source.
+- Use appropriate primary sources, scholarly work, official specifications, or
+  authoritative documentation. Verify citations and source details; never
+  invent editions, pages, quotations, or bibliographic entries.
+- Connect important source-dependent claims to references where needed. Record
+  editions, sections/pages, versions, or dates when the claim depends on them.
+- Label interpretation, uncertainty, and contested claims. Distinguish public
+  evidence from analogy or inference.
+- Refresh unstable technical material when preparing a practical lesson rather
+  than treating an old source spine as permanently current.
+
+End a meaningful session by stating what evidence changed, which misconceptions remain, what review is due, and the next smallest useful task. Update course state only in tracked mode.
