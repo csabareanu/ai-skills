@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain Changes"
+  short_description: "Understand code changes line by line in chat"
+  default_prompt: "Use $explain-changes to explain the latest implementation step thoroughly in chat, including architectural decisions, every changed line, data flows, and verification limits."

@@ -18,7 +18,7 @@ The five general-purpose Codex skills installed outside this repository remain i
 
 ## Current curation
 
-Twenty-one workflow skills are included. The fork supports two deliberate modes:
+Twenty-three workflow skills are included. The fork supports two deliberate modes:
 
 - The manual loop exposes feature understanding, specification, incremental
   implementation, evidence, human review, quality review, and completion as
@@ -38,6 +38,12 @@ Read-only skills such as `brief`, `status`, `try`, and `doctor` are deliberately
 retained as distinct control surfaces. They may read overlapping state, but they
 answer different questions: technical preview, current progress, human review
 instructions, and installation health.
+
+The locally authored `explain-changes` and `project-atlas` extend understanding
+without changing the build loop. The former explains selected changes in chat;
+the latter writes a detailed local web handbook and evidence-based project
+audit. Atlas artifacts belong to the consuming project and do not alter the
+workflow findings ledger or completion gates.
 
 ## State ownership
 

@@ -56,6 +56,13 @@ decision you are making, not merely by the files it reads.
 | `$audit` | Code quality, maintainability, security, performance, test gaps, dead code, duplication, or standards drift need review. | Reviews the active change, selected paths, changed files, or the project and records durable findings in `findings.md`. It evaluates implementation quality rather than runtime acceptance. Serious unresolved findings block completion; repairs return through the appropriate spec and implementation loop. |
 | `$tests` | The project has no suitable unit-test setup or its test commands and conventions need normalization. | Reuses the existing runner when possible or, with the required approval, installs the stack-native runner, adds a small example test, records commands, and verifies the setup. It establishes testing infrastructure; it does not replace feature-specific tests or `$check` acceptance evidence. |
 
+### Explanation and project documentation
+
+| Skill | Use it when | Scope, boundary, and handoff |
+| --- | --- | --- |
+| `$explain-changes` | You want a full explanation of the latest generated step or a named feature, step, commit, or diff. | Read-only. Explains the change in chat, including architectural rationale and alternatives, every changed line, execution and data flows, protections, tests, and uncertainty. Identifies the exact target and distinguishes proposed from applied code. It does not approve work, advance steps, repair code, or create documentation files by default. |
+| `$project-atlas` | You want a complete browsable technical handbook and audit of the project, or an update to an existing one. | Writes only atlas artifacts, by default under `blueprint/docs/project-atlas/` in the consuming project. Maintains Markdown chapters and a local HTML reading edition, source snapshot, file/subsystem coverage, and separate audit findings. Covers architecture, code, data, concurrency, failures, security, tests, and operations without changing application code or the workflow findings ledger. |
+
 ### Completion, reversal, and health
 
 | Skill | Use it when | Scope, boundary, and handoff |
@@ -82,6 +89,7 @@ decision you are making, not merely by the files it reads.
 | Have the agent prove behavior or prepare a human review path? | `$check` for observed evidence; `$try` for instructions. |
 | Verify behavior, review code quality, or configure test infrastructure? | `$check`, `$audit`, or `$tests`. |
 | Understand current work or diagnose the Blueprint installation? | `$status` or `$doctor`. |
+| Understand a generated change or study the entire system? | `$explain-changes` for a detailed chat walkthrough; `$project-atlas` for a complete local web handbook and audit. |
 
 The default manual feature loop is:
 
@@ -94,6 +102,31 @@ risk justifies it rather than mechanically after every tiny change. Autonomous
 execution preserves the same underlying loop through `$run-phase` and
 `$run-project`.
 
+Use `$explain-changes` whenever you want deeper understanding of a proposed or
+implemented change; it is optional and does not move the build loop forward.
+Examples:
+
+```text
+$explain-changes
+$explain-changes feature 4, step 2
+$explain-changes commit <sha>
+$project-atlas
+$project-atlas update the existing atlas for the current source
+```
+
+The atlas entry page is normally
+`blueprint/docs/project-atlas/site/index.html`. Open it locally; no publishing is
+required. Its manuscript, manifest, coverage ledger, and rendered pages are
+project-specific state. Keep them in the consuming project, never in the shared
+skill folder or symlinked between projects. Large atlases can span sessions;
+the manifest records unfinished coverage and where to resume. A partial atlas
+must identify itself as partial rather than abbreviating unfinished explanations.
+The atlas uses a repeatable Markdown build with Python 3 and an existing
+`markdown-it-py` installation; see its
+[build contract](.agents/skills/project-atlas/references/building.md). It generates
+navigation, validates chapter links, and protects hand-edited output on rebuild.
+The atlas directory is excluded from application-source coverage and drift checks.
+
 ## What to link, copy, or create
 
 | Path | Action in a consuming project | Why |
@@ -103,6 +136,7 @@ execution preserves the same underlying loop through `$run-phase` and
 | `blueprint/build-plan.md` | Copy once | Project-specific roadmap and progress |
 | `blueprint/context/` | Copy once | Generated and evolving project context |
 | `blueprint/history/` | Copy once | Project-specific feature, fix, and rollback archives |
+| `blueprint/docs/project-atlas/` | Generate in the consuming project when requested | Project-specific handbook, audit, source snapshot, and coverage; never symlink |
 | `blueprint/README.md`, `USAGE.md`, `FORK.md`, and `LICENSE` | Copy once, recommended | Local workflow reference and fork provenance |
 | Root `AGENTS.md` | Create or adapt for that project | Commands and conventions differ by project |
 
@@ -140,7 +174,7 @@ for skill_dir in "$BLUEPRINT_FORK"/.agents/skills/*; do
 done
 ```
 
-This links the 21 curated skills individually. Do not link only each
+This links the 23 curated skills individually. Do not link only each
 `SKILL.md`: some skills also require their `reference/` or `agents/`
 directories.
 

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="{{CSS_HREF}}">
+</head>
+<body>
+  <a class="skip" href="#atlas-main">Skip to chapter</a>
+  <div class="layout">
+    <aside class="rail">
+      <a class="brand" href="{{INDEX_HREF}}">{{PROJECT}}</a>
+      <p class="meta">{{SNAPSHOT}}</p>
+      <nav aria-label="Chapters">{{NAV}}</nav>
+    </aside>
+    <main id="atlas-main" tabindex="-1">
+      <article>
+        <p class="meta">Source snapshot: {{SNAPSHOT}}</p>
+        <nav aria-label="On this page">{{TOC}}</nav>
+        {{CONTENT}}
+        <nav class="page-nav" aria-label="Reading order">{{PAGE_NAV}}</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -42,12 +42,13 @@ locally and leave pushing or deployment for a separately authorized handoff.
 
 ## Included skills
 
-The active set contains 21 skills:
+The active set contains 23 skills:
 
 - Project entry: `start-project`, `onboard`, `adopt`
 - Planning and context: `project-plan`, `build-plan`, `overview`, `status`
 - Pre-build decisions: `prototype`, `brief`, `feature`, `fix`
 - Build, evidence, and quality: `implement`, `check`, `try`, `audit`, `tests`
+- Explanation and documentation: `explain-changes`, `project-atlas`
 - Completion and recovery: `complete`, `rollback`, `doctor`
 - Autonomous execution: `run-phase`, `run-project`
 
@@ -55,7 +56,10 @@ Some skills intentionally inspect the same work from different perspectives.
 `brief` is a read-only technical preview, while `feature` creates the binding
 specification. `check` operates the application and records evidence, while
 `try` tells a human exactly how to experience the change. `audit` examines code
-quality rather than product behavior.
+quality rather than product behavior. `explain-changes` gives an exhaustive chat
+walkthrough of a proposed or implemented step, feature, or diff. `project-atlas`
+creates a local web handbook and project audit with explicit source coverage;
+it keeps its findings separate from the workflow's findings ledger.
 
 See the [skill handbook in `USAGE.md`](USAGE.md#skill-handbook) for the scope,
 best timing, boundaries, and handoff of every skill.

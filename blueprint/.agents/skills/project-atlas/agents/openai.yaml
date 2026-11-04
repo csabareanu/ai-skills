@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Atlas"
+  short_description: "Build a complete project handbook and audit website"
+  default_prompt: "Use $project-atlas to generate a complete local web handbook and evidence-based audit of this repository, preserving detailed code explanations and explicit coverage."
