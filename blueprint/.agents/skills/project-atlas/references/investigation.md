@@ -60,12 +60,39 @@ checks and database constraints complement or fail to complement each other.
 Inventory meaningful user and system journeys; trace each through concrete
 entry points, middleware/policies, validation, business logic, persistence,
 events/jobs, external calls, responses, and interface state as applicable.
-Use realistic synthetic values to show changing data shapes and ownership.
+For each meaningful feature or flow in scope, include a complete, source-grounded
+worked example from input to observable output. Follow one consistent set of
+realistic synthetic values across its actual execution path; a type catalog or
+flow diagram alone does not satisfy this requirement.
+
+State initial conditions and required existing records or configuration. At
+each applicable boundary, show the populated data structure with concrete field
+values and types, using annotated snapshots or tables. Name the source function
+that creates or transforms it, explain what changes and why, and show what the
+next function receives. Trace field origins: user input, authenticated identity,
+defaults, lookups, derived values, generated IDs, and timestamps. Show parsing,
+validation, normalization, nullability, enum mapping, ownership, persistence,
+and serialization where they occur.
+
+For example, an implemented web flow might show form values -> request JSON ->
+validated DTO -> domain object -> database record -> response JSON -> rendered
+UI. Follow only the stages and types actually present, adapting to background,
+CLI, or other flows. End with the observable result. Mark omitted unrelated
+fields explicitly rather than presenting partial snapshots as complete objects.
+
+Label examples as illustrative/source-traced unless actually executed and
+verified; for a verified example, record the command or test, observed result,
+and source snapshot. Synthetic IDs and timestamps are illustrative values, not
+captured runtime output. Do not invent missing implementation to complete an
+example; identify the gap or planned behavior instead. Examples do not authorize
+building a separate demo application or running state-changing commands.
 
 Develop the happy path, invalid input, denied access, missing resources,
 dependency failure, partial completion, and retries for each relevant flow.
 Include background, scheduled, webhook, command-line, and administrative paths
 as well as visible screens. Separate asynchronous acceptance from completion.
+Use a concrete variation of the same example for a relevant failure path when
+it clarifies behavior, showing the rejected data, error, and resulting state.
 
 Diagrams should identify real components and label edges with data, calls,
 events, or state changes. Follow each diagram with a worked explanation.
@@ -131,6 +158,8 @@ Use concrete broken contracts or observable paths to justify high severity.
 Before completion, compare the latest inventory to coverage rows and chapter
 anchors. Check cross-cutting claims against every applicable flow. Inspect
 representative detailed pages as well as the index; a chapter title alone does
-not count as explanation. Report the number of files at each coverage status,
-excluded directory boundaries, unverified guarantees, and unresolved findings.
+not count as explanation. Confirm each meaningful feature or flow has its worked
+example with populated data transitions in both manuscript and HTML. Report the
+number of files at each coverage status, excluded directory boundaries,
+unverified guarantees, and unresolved findings.
 Distinguish a fully authored handbook from a fully verified running system.

@@ -68,6 +68,10 @@ response. Adapt its order to the change while retaining its coverage.
   the surrounding unchanged code needed to understand the change.
 - Trace concrete data and execution through success, failure, and applicable
   concurrent paths. Name the actual functions, types, fields, and boundaries.
+- Include a complete worked example for each meaningful feature or flow within
+  the selected scope, following consistent synthetic values through populated
+  data structures and type transitions. Follow the walkthrough guide's example
+  requirements and distinguish source-based illustrations from verified runs.
 - Explain protections and their limits, test evidence, remaining uncertainty,
   and issues discovered without repairing them as a side effect.
 

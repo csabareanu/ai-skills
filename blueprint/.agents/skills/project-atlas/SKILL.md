@@ -102,6 +102,12 @@ than silently omitting files. Make it possible to trace every coverage row to
 the relevant explanation. Do not use pasted source or a symbol catalog as a
 substitute for explanation.
 
+Include a complete worked example for each meaningful feature or flow in scope,
+following consistent synthetic values through populated data structures and
+type transitions as required by the investigation guide. Keep these examples
+in both reading editions and distinguish source-based illustrations from
+examples actually executed and verified.
+
 Separate documented rationale, inferred rationale, recommendations, and
 unknowns throughout. Explain meaningful alternatives and tradeoffs without
 inventing historical decisions. State absent protections plainly; do not make

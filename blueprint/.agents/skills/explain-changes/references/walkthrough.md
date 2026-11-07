@@ -39,15 +39,41 @@ patches; use patch-relative labels and say so.
 
 ## Execution and data
 
-Trace one realistic successful operation from entry point to observable result.
-Track the changing data shape: field names/types, parsing, validation,
-normalization, ownership checks, transformations, persistence, serialization,
-and rendering or delivery. Explain who owns each decision and why the next
-layer receives that representation.
+For each meaningful feature or flow within the selected scope, include a
+complete, source-grounded worked example from entry point to observable result.
+Follow one consistent set of realistic synthetic values through the actual
+execution path. A list of types or a diagram alone does not satisfy this
+requirement.
+
+At each applicable boundary, show the populated data structure with concrete
+field values and their types, using annotated snapshots or tables. Name the
+actual source function that creates or transforms it, explain what changes and
+why, and show what the next function receives. Trace field origins: user input,
+authenticated identity, defaults, lookups, derived values, generated IDs, and
+timestamps. Make parsing, validation, normalization, nullability, enum mapping,
+ownership checks, persistence, and serialization visible where they occur.
+
+For example, an implemented web flow might show form values -> request JSON ->
+validated DTO -> domain object -> database record -> response JSON -> rendered
+UI. Use only the stages and types that actually exist; for a smaller step,
+trace its real inputs and outputs without expanding to the whole feature.
+State initial conditions, required existing records or configuration, and the
+final observable result so the example is understandable end to end. Mark any
+omitted unrelated fields explicitly rather than presenting partial snapshots
+as complete objects.
+
+Label examples as illustrative/source-traced unless actually executed and
+verified; for a verified example, name the command or test and observed result.
+Synthetic IDs and timestamps are illustrative values, not captured runtime
+output. Never invent missing implementation to make an example appear to work;
+identify the gap or proposed behavior instead. A worked example does not require
+building a separate demo application or mutating data to execute it.
 
 Then trace applicable failure paths: invalid input, denied access, absent data,
 dependency failure, cancellation, partial work, and retry. Identify where errors
 are caught, propagated, logged, or shown, and what state survives a failure.
+Use a concrete variation of the same example for a relevant failure path when
+it clarifies behavior, showing the rejected data, error, and resulting state.
 
 For concurrency-sensitive changes, describe two interleaved operations and
 the exact invariant at risk. Explain actual transaction scope, isolation,
