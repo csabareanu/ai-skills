@@ -190,9 +190,12 @@ Tell the user to review and adjust. This skill plans; it never starts building.
 
 ## When a (sub-)feature is done
 
-Check its box in `build-plan.md` (and the parent item once all its sub-items are
-checked), archive the finished `blueprint/context/current-feature.md` to
-`blueprint/history/features/NN-name.md`, then run `/feature` again for the next one.
+`/complete` checks its box in `build-plan.md` (and the parent item once all its
+sub-items are checked) and archives the finished spec to
+`blueprint/history/features/NN-name.md`. Outside an explicitly requested
+`run-phase` or `run-project` run, suggest `/feature` for the next item and stop.
+Do not select or spec another feature without a new explicit request; approval
+to commit or push the finished work does not authorize the next feature.
 
 ## Formatting
 

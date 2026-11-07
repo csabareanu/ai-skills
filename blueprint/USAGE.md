@@ -102,6 +102,15 @@ risk justifies it rather than mechanically after every tiny change. Autonomous
 execution preserves the same underlying loop through `$run-phase` and
 `$run-project`.
 
+In manual work, each step must be generated, verified, and shown with its diff
+before you can approve it or authorize its commit. Approval of a plan is only
+permission to build. "Approve, commit, and push" applies to the currently
+reviewed work and named actions, subject to separate workflow gates; it never
+carries forward to later steps or features, even across sessions. The agent
+stops afterward unless you explicitly request continuation. "Continue" permits
+one next step with its own review gate. Only an explicit request for a bounded
+`$run-phase` or `$run-project` run delegates these routine gates to the model.
+
 Use `$explain-changes` whenever you want deeper understanding of a proposed or
 implemented change; it is optional and does not move the build loop forward.
 Examples:

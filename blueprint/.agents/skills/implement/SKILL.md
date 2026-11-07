@@ -20,6 +20,21 @@ behind your approval. It builds on a branch and offers an optional commit
 checkpoint after each step; the work-level commit, merging, and logging are
 `/complete`'s job.
 
+## Manual approval boundary
+
+Unless an explicitly requested `run-phase` or `run-project` run is active, build
+and verify one step, show its actual diff and evidence, then stop for that
+step's review. Permission to build or approval of the spec does not approve the
+result. Never accept approval or commit authorization given before that step
+was generated and presented, or reuse approval of an earlier diff. If the code
+changes after approval, present it again for renewed review before committing.
+
+"Approve, commit, and push" names actions for the currently presented work only;
+it neither authorizes future work nor activates a runner. Apply only the named
+actions allowed by this skill and its handoff gates. Afterward, stop unless the
+user explicitly also requested the next step. Such continuation permits building
+one next step, which must receive its own review before any commit.
+
 ## Before you start
 
 Read `blueprint/context/current-feature.md`. If it has no real spec (still the stub, or its
@@ -38,9 +53,11 @@ stylesheet before the components are built).
 feature was started earlier and interrupted (often a cleared context). The spec and
 its ticked steps are files, so pick up where it left off: read which steps are done,
 check the git branch and `git status`/log to see what is committed and what is still
-in the working tree, then continue from the **first unchecked step** instead of
-starting over. No separate save/load is needed - the project instructions load
-`current-feature.md` every session.
+in the working tree. Present any generated step still awaiting review before
+building another. Otherwise an explicit `/implement` request resumes from the
+**first unchecked step** instead of starting over. Checkboxes and existing
+commits do not grant approval for pending work. No separate save/load is needed -
+the project instructions load `current-feature.md` every session.
 
 ## Step 1 - branch
 
@@ -134,7 +151,8 @@ Work through the spec's build steps in order, one at a time. For each step:
    read (a deep explanation, a big
    walk-through), ask in plain text instead, so the prompt doesn't cover what the
    user is still reading:
-   - **Continue** (default) - roll into the next step without committing.
+   - **Continue** - explicitly request the next step without committing; stop at
+     that step's own review gate. A preselected option or silence is not consent.
    - **Commit checkpoint** - commit just this step on the branch with a
      conventional message (a cheap rollback point).
    - **Walk me through it** - give a deeper, line-level explanation of the new or
@@ -142,8 +160,11 @@ Work through the spec's build steps in order, one at a time. For each step:
      re-ask this checkpoint prompt. A loop-back, not a terminal choice.
    - **Stop here** - pause the loop so the user can review or come back later.
 
-   On **Continue** or after **Commit checkpoint**, go to the next step. On **Walk
-   me through it**, explain in depth and then re-ask this prompt in plain text (the
+   On an explicit **Continue**, build only the next step and present it for fresh
+   review. After **Commit checkpoint**, stop; committing alone never requests the
+   next step. If the user explicitly requests both commit and continuation,
+   commit the reviewed step, then build only the next step for fresh review.
+   On **Walk me through it**, explain in depth and then re-ask this prompt in plain text (the
    explanation is long, so a modal would cover it). On **Stop here**, stop and say
    where things stand: the branch is intact; run `/implement` again to resume, or
    `/complete` to wrap up what's built so far.
@@ -188,6 +209,9 @@ approval. This skill does not touch main.
 ## Rules
 
 - One small step per diff; the user reviews and approves each before any commit.
+- Approval is valid only after that step's diff and evidence have been presented;
+  historical approval never authorizes another step, feature, or commit. The
+  explicit runner exception is defined in `blueprint/context/ai-interaction.md`.
 - Explain every change in plain English. Understanding the code is the point.
 - Iterate on the branch until each step works; never commit code the user hasn't
   approved.

@@ -26,6 +26,15 @@ running app first - don't merge on an unverified claim. Uncommitted step work is
 expected (per-step checkpoints are optional); this skill commits it. Don't require
 the steps to be pre-committed.
 
+Outside an explicitly requested `run-phase` or `run-project` run, confirm the
+current work was generated, verified, presented, and reviewed before closeout.
+An earlier "approve, commit, and push" for another step or feature authorizes
+nothing here. A request made before the current work was presented cannot
+pre-approve its implementation or commit. `/complete` authorizes its documented
+work commit only for this finished, reviewed item; keep the separate merge and
+push gates below. Stop after closeout; do not select, spec, or implement another
+feature without a new explicit request.
+
 ## Step 0 - final safety pass
 
 Before logging or committing, run a short safety pass and report blockers only:

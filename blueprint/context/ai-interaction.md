@@ -44,6 +44,28 @@ rules below still apply (small steps, you approve each diff, the conventions in
 want the repeatable loop and the logging; prompt directly when you just want
 something done.
 
+### Manual approval boundary
+
+Outside an explicitly requested `/run-phase` or `/run-project` run, approval is
+specific to the current generated work, never standing permission:
+
+- Permission to implement a step or approval of its plan/spec is not approval of
+  the resulting code. Generate the step, run its required checks, and present
+  its actual diff and evidence before asking for or accepting review approval.
+  A message given before that work exists cannot pre-approve it or its commit.
+- Bind each approval to the exact step and diff presented for review. "Approve",
+  "commit", or "approve, commit, and push" applies only to that work and the
+  actions explicitly named, subject to the workflow's separate merge/push gates.
+  Never reuse it for later steps, features, commits, merges, or pushes, including
+  after a context clear or a new session. Changed code needs renewed review.
+- After the authorized actions, stop. Start the next step only when the user
+  explicitly requests continuation; "approve and commit" alone does not do so.
+  If the user also says "continue", generate only the next step and stop at its
+  own review gate. Start another feature only on a new explicit request.
+- Never infer automatic execution or activate a runner from historical approval,
+  a commit/push request, checked roadmap boxes, or a suggested next task. Only an
+  explicit request for a bounded automatic run selects the runner exception.
+
 1. **Spec** - Optionally run `/brief` first for a read-only preview of the next
    feature (scope, dependencies, size); it writes nothing. Then run `/feature`
    (no number = the next unchecked item in `build-plan.md`) to generate
@@ -102,8 +124,10 @@ something done.
 `current-feature.md` holds the spec with each step checked off as it's done, and git
 holds the code (branch, commits, working tree). A fresh session auto-loads
 `current-feature.md` through the project instructions (`AGENTS.md`, and
-`CLAUDE.md` for Claude Code), so `/implement` or `$implement` just continues from
-the first unchecked step - no separate save/load needed.
+`CLAUDE.md` for Claude Code). On an explicit `/implement` request, find the next
+pending step without starting over. If a generated step still awaits review,
+present it first; checkboxes and Git history do not substitute for user approval.
+No separate save/load is needed.
 
 Do not create commits as an unannounced side effect during ordinary work. An
 explicit workflow command may include a commit after its required checks pass;
@@ -114,6 +138,8 @@ separate approvals unless the current workflow explicitly says otherwise.
 Human per-step review remains the default. When the user requests automatic
 execution through `/run-phase` or `/run-project` (or an equivalent request), the
 runner delegates routine spec and step review to the model for that scope.
+An equivalent request must explicitly ask for a bounded automatic run; an
+approval or commit/push instruction for current work is never equivalent.
 Follow its continuation policy instead of routine spec, prototype, and step
 review pauses, including the Build loop in generated specs. Keep the small diffs,
 verification, evidence, and scope boundaries. An explicit runner request also

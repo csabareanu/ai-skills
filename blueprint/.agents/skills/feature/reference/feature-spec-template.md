@@ -28,9 +28,19 @@ Build one step at a time, never the whole feature at once.
 
 1. Plan mode lays out the step before any code.
 2. The AI implements just that step.
-3. It shows the diff (not full files); you read it and understand it.
-4. You approve, then choose whether to commit a checkpoint or roll straight on.
+3. It verifies the step and shows the actual diff (not full files) and evidence;
+   you read it and understand it. Then it stops for review of that step.
+4. You may approve this generated step and optionally request its checkpoint
+   commit. Approval given before the work was presented, or for another step,
+   cannot approve it. "Approve, commit, and push" applies only to the currently
+   reviewed work, subject to the separate workflow gates, and never to future work.
+5. Approval or a commit alone does not start the next step. Explicitly request
+   continuation to build one next step, then review its diff separately.
    Checkpoints are optional; `/complete` makes the real feature-level commit at the end.
+
+Only an explicitly requested `run-phase` or `run-project` run delegates these
+routine review/continuation gates to the model within its stated scope. Never
+infer a runner request from an approval or a commit/push instruction.
 
 Never accept a step you haven't read. If a diff is too big to review, the step was too big, so split it.
 
