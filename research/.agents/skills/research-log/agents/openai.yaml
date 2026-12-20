@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Log"
+  short_description: "Curate findings and resume a research direction"
+  default_prompt: "Use $research-log to summarize the evidence and identify the next informative investigation."

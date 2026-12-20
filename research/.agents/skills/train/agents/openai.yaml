@@ -1,0 +1,4 @@
+interface:
+  display_name: "Train"
+  short_description: "Execute and resume bounded local experiments"
+  default_prompt: "Use $train to inspect the approved experiment and report execution readiness without launching it."

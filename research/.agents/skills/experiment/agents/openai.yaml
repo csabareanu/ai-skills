@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment"
+  short_description: "Design a small, falsifiable computational study"
+  default_prompt: "Use $experiment to critique this research idea and design the smallest informative pilot."

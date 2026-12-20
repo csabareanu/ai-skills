@@ -1,8 +1,8 @@
 # AI Skills
 
-A personal collection of 24 Codex skills maintained as reusable, independent
+A personal collection of 28 Codex skills maintained as reusable, independent
 building blocks. Skill behavior lives here; project plans, development history,
-learner progress, and other working state stay in the projects that use them.
+research evidence, learner progress, and other working state stay in the projects that use them.
 
 ## Skill sets
 
@@ -28,6 +28,19 @@ studio.
 
 - [Skill definition](mastery-tutor/SKILL.md)
 - [Symlink installation and usage](mastery-tutor/USAGE.md)
+
+### Computational research
+
+[`research/`](research/) contains four standalone skills for designing studies
+(`$experiment`), executing bounded local runs (`$train`), reviewing scientific
+evidence (`$evaluate`) and preserving findings (`$research-log`). A well-run
+study can reject its hypothesis. The skills work with or without Blueprint
+and offer optional learning handoffs to Mastery Tutor.
+
+- [Full tutorial and worked examples](research/TUTORIAL.md)
+- [Installation and usage](research/USAGE.md)
+- [Project records and ownership](research/ARCHITECTURE.md)
+- [Validation scenarios and limitations](research/VALIDATION.md)
 
 ## Reusing the skills
 

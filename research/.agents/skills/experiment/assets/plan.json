@@ -1,0 +1,13 @@
+{
+  "kind": "exploratory",
+  "wall_seconds": 60,
+  "max_runs": 1,
+  "max_retries": 0,
+  "inputs": ["simulation.py"],
+  "runs": {
+    "RUN-0001": {
+      "command": ["python3", "simulation.py"],
+      "config": {"seed": 17, "samples": 1000}
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evaluate"
+  short_description: "Assess scientific claims against the evidence"
+  default_prompt: "Use $evaluate to assess this experiment against its original protocol and explain the uncertainty."
