@@ -10,6 +10,11 @@ project's own `AGENTS.md` from the commands it finds.
 
 ## Workflow at a glance
 
+Use [`$vision`](USAGE.md#project-vision) at any stage, even before scaffolding,
+to explore possibilities, recover the reasons behind decisions or reconsider
+direction. It works independently. Saved notes live in the consuming project's
+`blueprint/vision/` and carry no authority to schedule or implement work.
+
 The manual path keeps the developer involved at each important boundary:
 
 ```text
@@ -46,8 +51,9 @@ locally and leave pushing or deployment for a separately authorized handoff.
 
 ## Included skills
 
-The active set contains 23 skills:
+The active set contains 24 skills.
 
+- Project strategy (optional) — `vision`
 - Project entry: `start-project`, `onboard`, `adopt`
 - Planning and context: `project-plan`, `build-plan`, `overview`, `status`
 - Pre-build decisions: `prototype`, `brief`, `feature`, `fix`

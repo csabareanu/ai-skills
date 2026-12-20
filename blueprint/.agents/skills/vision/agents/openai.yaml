@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Vision"
+  short_description: "Explore project direction and preserve strategic decisions"
+  default_prompt: "Use $vision to review our original ambition, what has changed, and which assumption is most worth challenging next."

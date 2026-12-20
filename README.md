@@ -1,6 +1,6 @@
 # AI Skills
 
-A personal collection of 28 Codex skills maintained as reusable, independent
+A personal collection of 29 Codex skills maintained as reusable, independent
 building blocks. Skill behavior lives here; project plans, development history,
 research evidence, learner progress, and other working state stay in the projects that use them.
 
@@ -8,7 +8,7 @@ research evidence, learner progress, and other working state stay in the project
 
 ### Blueprint workflow
 
-[`blueprint/`](blueprint/) contains 23 skills for discovering, planning, implementing,
+[`blueprint/`](blueprint/) contains 24 skills for discovering, planning, implementing,
 explaining, documenting, checking, and completing software work. It supports
 small, human-reviewed steps and bounded autonomous execution. It is an
 independent Codex-only fork of
@@ -16,6 +16,7 @@ independent Codex-only fork of
 automatic upstream updates.
 
 - [Included skills and deferred upstream features](blueprint/README.md)
+- [Explore project direction and preserve decisions with `$vision`](blueprint/USAGE.md#project-vision)
 - [Installation and project workflow](blueprint/USAGE.md)
 - [Fork provenance and maintenance policy](blueprint/FORK.md)
 

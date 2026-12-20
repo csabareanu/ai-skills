@@ -32,6 +32,7 @@ decision you are making, not merely by the files it reads.
 
 | Skill | Use it when | Scope, boundary, and handoff |
 | --- | --- | --- |
+| [`$vision`](#project-vision) | You want to explore long-term opportunities, recall a decision or review strategic direction. | Works independently at any stage. Discusses ideas by default, saves curated notes on request and proposes handoffs for planning or research. |
 | `$project-plan` | A fresh or scaffolded project needs its first product-level plan. | Runs an adaptive product and technology-fit interview, separates confirmed decisions from recommendations and open questions, and writes only after approval. It defines what and why, not implementation order, and hands off to `$build-plan`. Use `$start-project` if scaffolding has not happened and `$adopt` for brownfield work. |
 | `$build-plan` | An approved project plan needs to become an implementation roadmap. | Converts MVP scope into an ordered, numbered checklist of feature outcomes and asks for approval before writing it. It defines sequencing without expanding the product direction or writing feature-level implementation steps. It hands off to `$overview`. |
 | `$overview` | The plans are ready or have materially changed and Codex needs an up-to-date operational model of the project. | Validates the two user-owned plans, normalizes them when necessary, and generates `project-overview.md` as the AI-facing source of truth for architecture, data, routes, flows, and conventions. Before the first UI implementation, it should surface the `$prototype` decision rather than letting visual design happen accidentally. |
@@ -82,6 +83,7 @@ decision you are making, not merely by the files it reads.
 
 | Decision | Choose |
 | --- | --- |
+| Revisit the original ambition or resume the current delivery step? | `$vision` for direction and rationale, `$status` for build progress. |
 | Blank repository, scaffolded starter, or established application? | `$start-project`, `$onboard`, or `$adopt`, respectively. |
 | Define the product, order the work, or generate AI-facing context? | `$project-plan`, `$build-plan`, or `$overview`. |
 | Preview a feature or commit it to a specification? | `$brief` to understand it; `$feature` to write the binding spec. |
@@ -136,11 +138,75 @@ The atlas uses a repeatable Markdown build with Python 3 and an existing
 navigation, validates chapter links, and protects hand-edited output on rebuild.
 The atlas directory is excluded from application-source coverage and drift checks.
 
+## Project vision
+
+Use `$vision` before `$start-project`, during
+development or after a long break. You can install it alone. No scaffold,
+onboarding, approved plan or research tooling is required. You decide when
+an idea is worth keeping.
+
+### Explore and capture
+
+For example, consider a CMS whose authors want to migrate existing content.
+
+```text
+$vision Explore whether easy migration could be our main advantage.
+Compare a one-time importer with ongoing synchronization. Challenge both.
+
+$vision Save the importer idea. We deferred synchronization because we
+cannot support conflict resolution yet. Revisit if customers need both
+systems to remain editable during migration.
+```
+
+The first request stays in chat. The second saves the idea, rationale and
+trigger for revisiting it. A small project can keep everything in
+`blueprint/vision/vision.md`. Longer histories can add `principles.md` and
+individual notes under `ideas/`, `decisions/`, `explorations/` and `reviews/`.
+The installed guide at `.agents/skills/vision/references/records.md` explains
+idea statuses, corrections and source links. The notes follow the project's
+Git visibility settings for `blueprint/`. Onboarding leaves them in place.
+
+### Resume and challenge
+
+```text
+$vision Why did we defer synchronization? Has the original constraint changed?
+$vision Compare our last two releases with our original purpose. Where have we drifted?
+$vision Which architectural choices would be hard to reverse? What can safely wait?
+$vision Save this review, including the strongest argument against your recommendation.
+```
+
+Only the last request saves a review. When you return to an old project,
+bring any earlier notes that are missing from the repository. Code can show
+which approach shipped, but it rarely explains why another was rejected.
+
+### Move an idea forward
+
+```text
+$vision For Ludus, use the latest transfer-learning evaluation to reconsider
+shared agents. What is the smallest experiment that could change our decision?
+
+$vision Draft a proposal for the CMS importer for Blueprint review.
+Keep synchronization outside the proposed scope.
+```
+
+For Ludus, take the question to `$experiment` if useful. Accepting a pilot
+only establishes the scope of that study. The decision to share agents
+across games remains open. Link the reviewed evidence through `$research-log`
+when revisiting the product decision.
+
+For an existing CMS roadmap, use `$feature` when you want to propose and
+specify the new capability. For a change to product direction alone, request
+a targeted plan edit. Review the proposed changes before approval and refresh
+`$overview` after the plans change. You can then ask `$vision` to record the
+accepted scope and link its destination. Neither `$run-phase` nor
+`$run-project` takes work from vision notes.
+
 ## What to link, copy, or create
 
 | Path | Action in a consuming project | Why |
 | --- | --- | --- |
 | `.agents/skills/<skill>/` | Symlink the whole directory, or copy it as a snapshot | Reusable workflow behavior |
+| `blueprint/vision/` | Created by `$vision` only when saving notes | Optional strategic history owned by the project |
 | `blueprint/project-plan.md` | `$onboard` copies only when absent | User-owned product direction. An approved `$start-project` plan is preserved |
 | `blueprint/build-plan.md` | `$onboard` copies only when absent | Project-specific roadmap and progress |
 | `blueprint/context/` | `$onboard` merges missing starter files only | Generated and evolving project context |
@@ -149,7 +215,7 @@ The atlas directory is excluded from application-source coverage and drift check
 | `blueprint/README.md`, `USAGE.md`, `FORK.md`, and `LICENSE` | `$onboard` copies the recommended references when absent | Local workflow reference and fork provenance |
 | Root `AGENTS.md` | `$onboard` creates or adapts it from inspected project facts | Commands and conventions differ by project |
 
-Do not symlink `project-plan.md`, `build-plan.md`, `context/`, `history/`,
+Do not symlink `vision/`, `project-plan.md`, `build-plan.md`, `context/`, `history/`,
 or a project `AGENTS.md`. If two projects link any of those paths, activity in
 one project will corrupt the other's workflow state.
 
@@ -183,9 +249,8 @@ for skill_dir in "$BLUEPRINT_FORK"/.agents/skills/*; do
 done
 ```
 
-This links the 23 curated skills individually. Do not link only each
-`SKILL.md`: some skills also require their `reference/` or `agents/`
-directories.
+This links the 24 curated skills individually. Link whole directories so
+references, templates, scripts and UI metadata travel with each `SKILL.md`.
 
 Do not replace the entire target `.agents/skills/` directory with one symlink.
 Keeping it as a real directory allows the project to add its own local skills.
@@ -262,6 +327,18 @@ Expect existing starter files to be reported as preserved. Confirm that
 copy or symlink a personal working agreement into the project.
 
 ## Link only selected skills
+
+To add just `$vision` to an existing installation or use it alone, set
+`BLUEPRINT_FORK` and `PROJECT_ROOT` as above, then run
+
+```bash
+mkdir -p "$PROJECT_ROOT/.agents/skills"
+ln -sT "$BLUEPRINT_FORK/.agents/skills/vision" "$PROJECT_ROOT/.agents/skills/vision"
+```
+
+Existing individual links pick up edits to those skills automatically.
+Each newly added skill needs its own link. Restart Codex if needed, then
+try the [project vision examples](#project-vision).
 
 The full curated set is recommended because skills hand work to one another. To
 install only a subset, link complete skill directories explicitly:

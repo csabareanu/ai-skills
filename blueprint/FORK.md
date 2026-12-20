@@ -18,7 +18,7 @@ The five general-purpose Codex skills installed outside this repository remain i
 
 ## Current curation
 
-Twenty-three workflow skills are included. The fork supports two deliberate modes:
+Twenty-four workflow skills are included. The fork supports two deliberate modes:
 
 - The manual loop exposes feature understanding, specification, incremental
   implementation, evidence, human review, quality review, and completion as
@@ -44,6 +44,11 @@ without changing the build loop. The former explains selected changes in chat;
 the latter writes a detailed local web handbook and evidence-based project
 audit. Atlas artifacts belong to the consuming project and do not alter the
 workflow findings ledger or completion gates.
+
+The locally authored `vision` skill works independently at any stage. It
+preserves strategic reasoning and alternatives in the consuming project's
+optional `blueprint/vision/` directory. Only the approved plans define build
+scope. Vision records have no required setup, synchronization or review gate.
 
 ## State ownership
 
