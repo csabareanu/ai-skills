@@ -25,7 +25,7 @@ decision you are making, not merely by the files it reads.
 | Skill | Use it when | Scope, boundary, and handoff |
 | --- | --- | --- |
 | `$start-project` | The repository is blank or nearly blank and the product and stack still need to be chosen. | Discovers the project intent, users, critical journey, MVP, non-goals, and technology constraints. It recommends a stack, writes the approved project plan, and requires separate approval for the exact scaffold command. It hands the scaffolded project to `$onboard`; use `$onboard` directly when the application already exists. |
-| `$onboard` | The application is freshly scaffolded or still early enough that there is little meaningful shipped behavior. | Detects the real stack and commands, reconciles them with any approved plan, configures Blueprint adapters and conventions, and records verification commands. It does not reconstruct an established product; use `$adopt` for that. It hands off to `$project-plan` when product discovery is missing or `$build-plan` when `$start-project` already created the plan. |
+| `$onboard` | The application is freshly scaffolded or still early enough that there is little meaningful shipped behavior. | Initializes missing Blueprint files, preserves approved plans and creates or adapts `AGENTS.md`. Compares actual commands and stack with the plan, tunes conventions and asks about Git visibility. Hands off to `$project-plan` for discovery, `$build-plan` for an approved product plan or `$overview` when both plans are approved. |
 | `$adopt` | Blueprint is being added to an existing application with meaningful code or shipped behavior. | Surveys the repository, interviews for product intent, creates plans that distinguish completed from remaining work, and aligns commands and standards with reality. It replaces the new-project planning sequence and hands the reconciled plans to `$overview`. |
 
 ### Planning and shared context
@@ -141,19 +141,19 @@ The atlas directory is excluded from application-source coverage and drift check
 | Path | Action in a consuming project | Why |
 | --- | --- | --- |
 | `.agents/skills/<skill>/` | Symlink the whole directory, or copy it as a snapshot | Reusable workflow behavior |
-| `blueprint/project-plan.md` | Copy once | User-owned product direction |
-| `blueprint/build-plan.md` | Copy once | Project-specific roadmap and progress |
-| `blueprint/context/` | Copy once | Generated and evolving project context |
-| `blueprint/history/` | Copy once | Project-specific feature, fix, and rollback archives |
+| `blueprint/project-plan.md` | `$onboard` copies only when absent | User-owned product direction. An approved `$start-project` plan is preserved |
+| `blueprint/build-plan.md` | `$onboard` copies only when absent | Project-specific roadmap and progress |
+| `blueprint/context/` | `$onboard` merges missing starter files only | Generated and evolving project context |
+| `blueprint/history/` | `$onboard` merges missing starter files only | Project-specific feature, fix, and rollback archives |
 | `blueprint/docs/project-atlas/` | Generate in the consuming project when requested | Project-specific handbook, audit, source snapshot, and coverage; never symlink |
-| `blueprint/README.md`, `USAGE.md`, `FORK.md`, and `LICENSE` | Copy once, recommended | Local workflow reference and fork provenance |
-| Root `AGENTS.md` | Create or adapt for that project | Commands and conventions differ by project |
+| `blueprint/README.md`, `USAGE.md`, `FORK.md`, and `LICENSE` | `$onboard` copies the recommended references when absent | Local workflow reference and fork provenance |
+| Root `AGENTS.md` | `$onboard` creates or adapts it from inspected project facts | Commands and conventions differ by project |
 
 Do not symlink `project-plan.md`, `build-plan.md`, `context/`, `history/`,
 or a project `AGENTS.md`. If two projects link any of those paths, activity in
 one project will corrupt the other's workflow state.
 
-## Recommended setup: symlink skills, copy state
+## Recommended setup: symlink skills, initialize state through onboarding
 
 This is the best setup for personal projects on this machine:
 
@@ -196,66 +196,70 @@ which version the project should use.
 
 For a blank, unscaffolded project, pause here. Launch Codex from
 `$PROJECT_ROOT`, confirm that `$start-project` is available, and run it before
-copying the state templates below. The skill discovers the product, recommends
-a stack, writes the approved `blueprint/project-plan.md`, and scaffolds only
-after separate approval of the exact command. After scaffolding succeeds, return
-to step 2. The no-clobber copy preserves the approved project plan.
+onboarding. The skill discovers the product, recommends a stack, writes the
+approved `blueprint/project-plan.md`, and scaffolds only after separate approval
+of the exact command. After scaffolding succeeds, continue to `$onboard`.
 
-### 2. Copy fresh project state
+### 2. Run `$onboard`
 
-Run this only when initializing Blueprint in a project. The no-clobber option
-protects files that already exist:
+After scaffolding, run `$onboard` from the consuming project. If the project
+already has a scaffold and no shipped behavior, start here. The skill previews
+missing files, initializes project state, creates or adapts the root `AGENTS.md`
+from real commands and configures the workflow. It preserves approved plans
+and asks how to handle Git visibility. Continue with `$project-plan` if you
+need a product plan, `$build-plan` if you have approved only the product plan,
+or `$overview` when both plans are approved.
 
-```bash
-mkdir -p "$PROJECT_ROOT/blueprint"
-cp --update=none "$BLUEPRINT_FORK/project-plan.md" "$PROJECT_ROOT/blueprint/project-plan.md"
-cp --update=none "$BLUEPRINT_FORK/build-plan.md" "$PROJECT_ROOT/blueprint/build-plan.md"
-cp -R --update=none "$BLUEPRINT_FORK/context" "$PROJECT_ROOT/blueprint/"
-cp -R --update=none "$BLUEPRINT_FORK/history" "$PROJECT_ROOT/blueprint/"
-cp --update=none "$BLUEPRINT_FORK/README.md" "$PROJECT_ROOT/blueprint/README.md"
-cp --update=none "$BLUEPRINT_FORK/USAGE.md" "$PROJECT_ROOT/blueprint/USAGE.md"
-cp --update=none "$BLUEPRINT_FORK/FORK.md" "$PROJECT_ROOT/blueprint/FORK.md"
-cp --update=none "$BLUEPRINT_FORK/LICENSE" "$PROJECT_ROOT/blueprint/LICENSE"
-```
+For example, with just the skill links, a scaffold and an approved
+`blueprint/project-plan.md`, the initializer keeps the plan and adds
+the build worksheet, five context files, three history READMEs and four
+references when available. Run `$onboard` directly. No manual copying is needed.
 
-Never rerun a forceful copy over an active project. Once initialized, these
-files belong to the consuming project.
+#### Preview or initialize templates manually
 
-### 3. Create or adapt the project's AGENTS.md
-
-The target repository should have its own root `AGENTS.md`. At minimum, record
-the project's actual commands:
-
-```markdown
-# Project instructions
-
-## Commands
-
-- Dev: `...`
-- Build: `...`
-- Test: `...` if configured
-- Verify: `...` if a combined check exists
-```
-
-Keep any useful project architecture, authorization, data-scoping, and coding
-conventions already present. Do not symlink the global personal working
-agreement: global collaboration defaults and project facts have different
-ownership.
-
-The `$onboard` or `$adopt` skill will inspect and refine this file.
-
-### 4. Verify discovery
-
-From the target project:
+For a standalone preview or to prepare starter files for `$adopt`, use the
+[initializer](.agents/skills/onboard/scripts/init_blueprint.py) from the fork
+with the two paths set above. It needs Python 3 and a project filesystem
+that supports hard links. It publishes each file from a temporary copy in
+the destination directory. The resulting files are independent of the fork.
 
 ```bash
-find .agents/skills -maxdepth 1 -type l -print
-test -f blueprint/project-plan.md
-test -f blueprint/context/current-feature.md
+initializer="$BLUEPRINT_FORK/.agents/skills/onboard/scripts/init_blueprint.py"
+python3 "$initializer" "$PROJECT_ROOT" --dry-run
 ```
 
-Launch Codex from the project directory and run `/skills`. If newly linked
-skills do not appear, restart Codex.
+After reviewing the preview, apply the same options without `--dry-run`.
+
+```bash
+python3 "$initializer" "$PROJECT_ROOT"
+```
+
+If a workflow README occupies the root README slot, add `--defer-readme` to
+both commands. This keeps `blueprint/README.md` available for the skill's
+migration. Keep a real product README in place.
+
+The initializer checks the named files and directories before writing. It
+rejects symlinks in managed paths, incompatible file types and unavailable
+required templates. It skips unavailable optional references. If interrupted
+after some files are created, preview again and rerun. Existing files are
+preserved, including customized state and historical records. The helper
+only supplies starter files. The skill owns `AGENTS.md`, README migration,
+stack configuration and the planning handoff.
+
+### 3. Verify discovery and project state
+
+Open Codex at the project root and check `/skills`. Restart Codex if newly
+linked skills are missing. After onboarding, check the installed helper and
+local state from the target directory.
+
+```bash
+python3 .agents/skills/onboard/scripts/init_blueprint.py . --dry-run
+test -f AGENTS.md
+```
+
+Expect existing starter files to be reported as preserved. Confirm that
+`AGENTS.md` documents the actual commands and any missing test setup. Do not
+copy or symlink a personal working agreement into the project.
 
 ## Link only selected skills
 
@@ -290,9 +294,17 @@ mkdir -p "$PROJECT_ROOT/.agents/skills"
 cp -R --update=none "$BLUEPRINT_FORK/.agents/skills/." "$PROJECT_ROOT/.agents/skills/"
 ```
 
-Copy the state templates separately using the earlier commands. Commit the
-copied skill folders only if the project is meant to carry its own workflow
-snapshot.
+A copied skill works offline with complete project state. If required starters
+are missing, give `$onboard` the path to the matching fork's `blueprint/`
+directory. Preview from the consuming project root with the source path set.
+
+```bash
+python3 .agents/skills/onboard/scripts/init_blueprint.py . --source "$BLUEPRINT_FORK" --dry-run
+```
+
+Use the same source when applying the preview. If the fork will be unavailable
+later, initialize state before moving the project. Commit copied skills only
+if the project should carry its own workflow snapshot.
 
 This method changes update behavior:
 
@@ -311,12 +323,11 @@ copy the Blueprint state yet. Then run:
 1. `$start-project` - clarify the problem, users, critical journey, MVP, and
    non-goals; receive a stack recommendation; confirm the shared understanding;
    approve the project plan; and separately approve the exact scaffold command.
-2. Return to setup steps 2 through 4 - copy the state templates with
-   no-clobber semantics, create or adapt `AGENTS.md`, and verify discovery. The
-   approved `blueprint/project-plan.md` is preserved.
-3. `$onboard` - detect the real stack and commands, compare them with the
-   approved technology choices, tune conventions and adapters, and choose
-   repository visibility.
+2. `$onboard` - initialize only missing state, preserve the approved project
+   plan, create or adapt `AGENTS.md`, detect the real stack and commands, compare
+   them with the approved technology choices, tune conventions and adapters,
+   and choose repository visibility.
+3. [Verify discovery and project state](#3-verify-discovery-and-project-state).
 4. `$build-plan` - turn the approved MVP into an ordered, reviewed roadmap.
 5. `$overview` - generate the AI-facing project overview from both plans.
 6. Decide whether `$prototype` is needed before implementation. For a UI-facing
@@ -345,7 +356,8 @@ consultation but never runs a scaffolder.
 
 ## Adopting an existing project
 
-Install the same skill links and fresh state templates, then run:
+Install the same skill links and [prepare the starter files](#preview-or-initialize-templates-manually)
+before running `$adopt`. Use the adoption workflow for projects with shipped behavior.
 
 1. `$adopt` — survey the existing code, generate plans reflecting shipped
    behavior, and adapt commands and coding standards.

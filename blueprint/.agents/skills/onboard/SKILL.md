@@ -1,50 +1,55 @@
 ---
 name: onboard
-description: Set up the Blueprint in a freshly scaffolded or early project. Detect the real stack, compare it with any approved start-project plan, tune project files and adapters, document commands and checks, and leave optional CI setup as a separate project-specific task. Hand off to project-plan when product discovery is missing or to build-plan when start-project already created the plan. Use when the user runs /onboard, invokes $onboard, just scaffolded through start-project, or just overlaid the Blueprint. For meaningful shipped behavior, use adopt instead.
+description: Initialize missing Blueprint state safely in a freshly scaffolded or early project, preserve existing plans and files, then detect the real stack, configure project files and adapters, and document commands. Hand off to project-plan when product discovery is missing or to build-plan when start-project already created the plan. Use when the user runs /onboard, invokes $onboard, just scaffolded through start-project, or just overlaid the Blueprint. For meaningful shipped behavior, use adopt instead.
 ---
 
 # onboard - finish the Blueprint overlay setup
 
-Where this sits in the workflow:
+    /start-project -> scaffold -> [onboard] -> /build-plan -> /overview
+    scaffolded app with no approved plan -> [onboard] -> /project-plan
 
-    /start-project -> scaffold + copy state -> [onboard] -> /build-plan -> /overview
-    or: scaffold -> overlay Blueprint --------^          -> /project-plan when no approved plan exists
+Initialize only missing starter files, then configure the consuming project
+from its actual stack, commands and conventions. Preserve approved plans,
+active work, findings, archives and project-specific instructions.
 
-`/onboard` verifies and tunes a fresh project's repository setup after the app
-has been scaffolded. Run it before `/build-plan` or `/overview`. Its job is to
-make the Blueprint fit the real project: commands, project title, conventions,
-ignore rules, and tool adapters. When `/start-project` created an approved plan,
-onboarding also confirms that the generated repository matches the accepted
-stack. It asks whether the Blueprint workflow files should be committed with the
-repo or kept local-only through `.gitignore`.
+## Step 0 - check the project and initialize missing state
 
-Use `/adopt` instead when the app is brownfield: real routes, shipped features,
-and project behavior already exist and need to be reflected into the plans.
+Inspect the target repository before writing. A blank project needs
+`$start-project` or a scaffold first. For meaningful shipped behavior, stop
+and recommend `$adopt` before initialization. Never scaffold here.
 
-## Input
+1. Work from the consuming project root. Identify a copied workflow README
+   using Step 2. If present, add `--defer-readme` to both commands so the
+   migration keeps its destination free. Resolve any conflicting README
+   before writing. Stop on links or incompatible paths at entry files you
+   would edit, including `AGENTS.md`. A linked skill directory is expected.
+2. Preview the installed [initializer](scripts/init_blueprint.py) with Python 3.
+   Report the project root and what will be created or preserved.
 
-No argument is required. If the user provides context about the stack, hosting,
-database, auth, or preferred tool, use it as a hint and verify against files.
+   ```bash
+   python3 .agents/skills/onboard/scripts/init_blueprint.py . --dry-run
+   ```
 
-## Step 0 - confirm this is onboarding, not adoption
+   Linked installations find the fork through the resolved skill path. A
+   copied skill can use complete local state directly. If required starters
+   are missing, pass `--source /path/to/ai-skills/blueprint` to both commands
+   using the matching fork. Ask for the path only if unavailable. Never use
+   another project's live state as a source.
+3. On a successful preview, apply the same options without `--dry-run`
+   unless the user requested inspection only.
 
-Inspect the repository and the two planning docs:
+   ```bash
+   python3 .agents/skills/onboard/scripts/init_blueprint.py .
+   ```
 
-- If `blueprint/project-plan.md` and `blueprint/build-plan.md` are mostly empty or
-  worksheet-like, proceed. Do not fill them here; `/project-plan` and
-  `/build-plan` create their contents with a review step.
-- If the app already has substantial shipped features, stop and recommend
-  `/adopt` instead.
-- If the plans already contain real user-owned content, do not overwrite them.
-  Continue only with setup files such as `AGENTS.md`, `coding-standards.md`,
-  `.gitignore`, and optional notes.
-
-When `project-plan.md` contains substantive content from `/start-project`, read
-its Tech and Deployment sections before surveying the repository. Treat those as
-approved intent to compare with detected reality, not as permission to rewrite
-the plan.
-
-Never run a framework scaffolder. The Blueprint is already overlaid.
+   The helper copies only named plan worksheets, context starters, history
+   READMEs and available reference documents. Report skipped references.
+   On failure, stop and give the exact conflict and any files already created.
+   Resolve the cause and rerun from preview. Never force a copy or bypass a
+   failed check with a recursive copy.
+4. Read both plans. Leave placeholders for the relevant planning skill and
+   preserve all substantive content. Compare existing Tech and Deployment
+   decisions with the scaffold during Step 1.
 
 ## Step 1 - survey the project facts
 
@@ -78,25 +83,10 @@ and deployment-relevant configuration with any accepted choices in
 
 ## Step 2 - update project entry files
 
-If the root `README.md` is the copied Blueprint workflow document, move it out of
-the product README slot:
-
-- Detect it conservatively: the first heading is `# AI Coding Blueprint`, or the
-  opening section clearly describes the Blueprint workflow rather than this app.
-- Move that workflow document to `blueprint/README.md`.
-- Do not overwrite an existing different `blueprint/README.md`; stop and report
-  the conflict instead.
-- Create a small root `README.md` stub for the actual project using the detected
-  project name, one-line purpose when known, and the Commands from `AGENTS.md`.
-  Keep it minimal if the project plan is not filled yet.
-- Update any `AGENTS.md` pointer that says the root `README.md` explains the
-  workflow so it points to `blueprint/README.md` instead.
-
-If the root `README.md` already looks like a real project README, leave it alone.
-Never replace a project README with Blueprint documentation.
-
-Update the Commands section of `AGENTS.md` to match real scripts and commands.
-Include only commands that exist or are intentionally available:
+Create a concise root `AGENTS.md` when absent. Describe the project and its
+observed conventions. For an existing file, retain project rules, permissions
+and boundaries. Add or update the Commands section using only real commands.
+Do not copy the global working agreement. Include applicable commands only.
 
 - dev server
 - build
@@ -108,6 +98,17 @@ Include only commands that exist or are intentionally available:
 If no test command exists, say so explicitly. Do not claim tests are a gate until
 a real test command is configured.
 
+### Handle a misplaced workflow README
+
+Keep the product README intact. Treat a root README as a copied workflow
+document only when its first heading is `# AI Coding Blueprint` or the opening
+clearly documents Blueprint itself. When identified in Step 0, defer the
+reference copy and move the workflow document to `blueprint/README.md` here.
+If an identical destination exists, retain it. Stop on different content or
+an unsafe path. Once the workflow document is preserved, put a small project
+README in the root with the detected name, known purpose and actual commands.
+Update any existing workflow pointers in `AGENTS.md` subject to Step 6.
+
 If `CLAUDE.md` exists and still has the placeholder `# Project Name`, replace it
 with the detected project name. Keep the `@AGENTS.md` and `@blueprint/...`
 imports intact. Do not move detailed app context into `CLAUDE.md`; that belongs
@@ -115,7 +116,8 @@ in `AGENTS.md` and the generated project overview.
 
 ## Step 3 - tune coding standards
 
-Update `blueprint/context/coding-standards.md` so it matches the detected stack.
+Tune `blueprint/context/coding-standards.md` to the detected stack. Preserve
+custom project decisions and flag any conflicts before changing them.
 Keep stable, tool-agnostic sections such as writing style, comments, scope, and
 testing philosophy. Replace stack-specific defaults that do not apply.
 
@@ -222,7 +224,8 @@ Stop with a concise onboarding report:
 - README handling, especially if the copied Blueprint README was moved
 - Blueprint visibility choice
 - tracked-file warning if local-only mode was chosen after files were already tracked
-- files changed
+- files changed, including the state templates created or preserved during
+  initialization
 - commands now available
 - testing gate status
 - verification command and GitHub checks status
@@ -231,30 +234,21 @@ Stop with a concise onboarding report:
 - planning-file readiness and whether either file already contains user-owned
   content
 - comparison of the detected stack with any accepted Tech and Deployment choices
-- the exact next command:
-  - `/project-plan` when the project plan is absent or still a worksheet
-  - `/build-plan` when `/start-project` already produced an approved project plan
-  - `/overview` only after both plans are substantive and approved
 
-End with the applicable next command. For a project without an approved plan:
+End with one next action based on current plan contents and approval.
 
-```text
-/project-plan
-```
-
-For a project started through `/start-project`:
-
-```text
-/build-plan
-```
-
-For Codex, also mention the equivalent `$project-plan` or `$build-plan` form.
+| State | Next action |
+| --- | --- |
+| Project plan still a worksheet | `$project-plan` |
+| Approved project plan and build plan still a worksheet | `$build-plan` |
+| Both plans substantive and approved | `$overview` |
+| Existing draft or conflicting decisions | Resolve the outstanding review without recreating the plan |
 
 ## Rules
 
 - Setup files are fair game; planning docs are user-owned.
 - Never overwrite real `project-plan.md` or `build-plan.md` content.
-- Never run scaffolders or install dependencies unless the user explicitly asks.
+- Leave scaffolding and dependency installation outside onboarding.
 - Reflect the stack that exists, not the stack the default Blueprint mentions.
 - Surface differences between approved technology intent and the scaffolded
   repository instead of silently choosing one.

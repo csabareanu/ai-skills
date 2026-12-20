@@ -9,8 +9,8 @@ description: "Start a greenfield Blueprint project before application scaffoldin
 
 The preferred greenfield path is:
 
-    link Blueprint skills -> [start-project] -> scaffold -> copy Blueprint state
-      -> /onboard -> /build-plan -> /overview
+    link Blueprint skills -> [start-project] -> scaffold
+      -> /onboard (initialize and configure) -> /build-plan -> /overview
       -> /prototype (UI projects, optional) -> /feature 1
 
 Use this skill before a framework choice has been locked in. Its job is to make
@@ -34,7 +34,8 @@ Inspect the current working directory and git status before interviewing.
 - Proceed when there is no meaningful application code yet. A git repository,
   linked Blueprint skills, and untouched Blueprint worksheet files are fine.
 - If an application has already been scaffolded but has no meaningful shipped
-  behavior, hand off to `/onboard` and then `/project-plan`.
+  behavior, hand off to `/onboard`. It checks which plans are already approved
+  before recommending the next planning step.
 - If the repository has meaningful shipped behavior, hand off to `/adopt`.
 - If `blueprint/project-plan.md` contains substantive user-owned decisions, do
   not overwrite it. Ask whether the user wants to continue from that plan or
@@ -146,7 +147,9 @@ technology, its role, and the important reason or constraint behind it. Keep
 unresolved non-blocking matters as `> Open question: ...` and never present a
 recommendation as accepted.
 
-Show the exact draft and ask for approval. After approval, create
+Show the exact draft and ask for approval. Before writing, stop on a symlink
+or incompatible path at `blueprint/` or `blueprint/project-plan.md`.
+After approval, create
 `blueprint/project-plan.md` or replace only an untouched worksheet. Create the
 `blueprint/` directory when it is absent. Do not create the build plan, generated
 overview, application code, or git commits here.
@@ -191,9 +194,8 @@ After successful scaffolding, report:
 - the scaffold command and verification evidence
 - open questions and assumptions
 - the created project-plan path
-- that the remaining Blueprint state templates must be copied with no-clobber
-  semantics if they are not present yet
-- the next command: `/onboard` (or `$onboard` in Codex)
+- the next command `$onboard` (or `/onboard`), which initializes missing
+  Blueprint state, preserves the approved plan and creates or adapts `AGENTS.md`
 - the downstream UI checkpoint: after `/build-plan` and `/overview`, UI projects
   will be offered `/prototype` before the first feature is specified or built
 
