@@ -393,9 +393,23 @@ This method changes update behavior:
 
 ## Starting a new project
 
-Create the empty project directory, set `PROJECT_ROOT`, and complete step 1 of
-the recommended setup so the repository-local skills are discoverable. Do not
-copy the Blueprint state yet. Then run:
+Create or open the project directory, set `PROJECT_ROOT`, and complete step 1
+of the recommended setup so the repository-local skills are discoverable.
+Leave starter templates to `$onboard` after scaffolding.
+
+If you have already explored the idea, you can ask [`$vision`](#project-vision)
+to save the reasoning first. `$start-project` automatically consults relevant
+notes in `blueprint/vision/`, including local notes ignored by Git and
+standalone records without a `vision.md` summary. It summarizes what it used
+and focuses discovery on gaps or conflicting assumptions. Your current
+instructions take priority. You still confirm the MVP and technology choices.
+With no notes, discovery proceeds from your brief or the usual opening question.
+
+For example, if the CMS notes suggest a one-time importer and defer ongoing
+synchronization, discovery can ask whether a single import meets the first
+users' needs. Both ideas remain proposals until you decide the scope.
+
+### Project setup sequence
 
 1. `$start-project` - clarify the problem, users, critical journey, MVP, and
    non-goals; receive a stack recommendation; confirm the shared understanding;

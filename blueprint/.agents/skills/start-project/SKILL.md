@@ -32,7 +32,7 @@ information that is already available.
 Inspect the current working directory and git status before interviewing.
 
 - Proceed when there is no meaningful application code yet. A git repository,
-  linked Blueprint skills, and untouched Blueprint worksheet files are fine.
+  linked Blueprint skills, vision records and untouched worksheets are fine.
 - If an application has already been scaffolded but has no meaningful shipped
   behavior, hand off to `/onboard`. It checks which plans are already approved
   before recommending the next planning step.
@@ -48,8 +48,23 @@ check.
 
 ## Step 1 - discover the product
 
-Unless the conversation already provides the equivalent context, begin with one
-compact, free-form invitation:
+Before the first question, check the consuming project's `blueprint/vision/`
+directly, even when Git ignores it. Start with `vision.md` if available.
+Use links, filenames and targeted searches to find relevant
+principles, decisions or other notes, including when there is no summary.
+Read only what informs discovery. Leave the records untouched. No `$vision`
+installation or prior capture is required.
+
+Use the notes as advisory context. Briefly summarize the relevant direction
+and rationale, citing the records used. Give the user's current instructions
+priority. Respect corrections and distinguish current aims from deferred,
+rejected or superseded ideas. Even a `Promoted` label alone cannot confirm
+MVP scope, constraints or a technology choice. Ask the user to confirm
+material assumptions from the notes before treating them as decisions.
+
+When the notes or conversation already supply a brief, build on it. Ask
+about the most consequential gap or unresolved conflict first, one question
+at a time. If there is no useful brief, begin with the usual invitation:
 
 > Before we shape the project, describe the project intent in your own words:
 > what you want to build, who it is for, what the first useful version should
@@ -174,9 +189,9 @@ After approval:
 - re-check the target directory for conflicts
 - run only the approved command
 - do not add force, overwrite, or cleanup flags that were not approved
-- if the scaffolder cannot safely operate beside `.agents/` or
-  `blueprint/project-plan.md`, stop and propose a safe target or staging approach
-  rather than deleting workflow files
+- if the scaffolder cannot safely operate beside `.agents/` or existing
+  `blueprint/` files, including vision notes, stop and propose a safe target
+  or staging approach that preserves those files
 - verify the command succeeded by inspecting the generated manifest, lockfile,
   framework configuration, and available scripts
 - report partial output honestly if scaffolding fails; do not improvise repeated
